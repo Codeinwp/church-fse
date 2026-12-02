@@ -1,3 +1,8 @@
+##### [Version 1.0.7](https://github.com/Codeinwp/church-fse/compare/v1.0.6...v1.0.7) (2026-12-02)
+
+- Fixed translation warning shown up on pages
+- Updated dependencies
+
 ##### [Version 1.0.6](https://github.com/Codeinwp/church-fse/compare/v1.0.5...v1.0.6) (2026-11-16)
 
 - Enhanced security
