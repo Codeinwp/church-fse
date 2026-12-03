@@ -27,8 +27,8 @@ return array(
 <div class="wp-block-group alignfull has-ti-bg-alt-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}},"border":{"radius":"0px"}},"backgroundColor":"ti-bg","layout":{"type":"constrained"}} -->
 <div class="wp-block-group has-ti-bg-background-color has-background" style="border-radius:0px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"0"}},"border":{"radius":"740px"}}} -->
 <div class="wp-block-columns" style="border-radius:740px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":299,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img04 ) . '" alt="" class="wp-image-299" style="aspect-ratio:1;object-fit:cover"/></figure>
+<div class="wp-block-column"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img04 ) . '" alt="" style="aspect-ratio:1;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
@@ -69,8 +69,8 @@ return array(
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}},"border":{"radius":"0px"}},"backgroundColor":"ti-bg","layout":{"type":"constrained"}} -->
 <div class="wp-block-group has-ti-bg-background-color has-background" style="border-radius:0px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"0"}},"border":{"radius":"740px"}}} -->
 <div class="wp-block-columns" style="border-radius:740px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":297,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img02 ) . '" alt="" class="wp-image-297" style="aspect-ratio:1;object-fit:cover"/></figure>
+<div class="wp-block-column"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img02 ) . '" alt="" style="aspect-ratio:1;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
@@ -111,8 +111,8 @@ return array(
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}},"border":{"radius":"0px"}},"backgroundColor":"ti-bg","layout":{"type":"constrained"}} -->
 <div class="wp-block-group has-ti-bg-background-color has-background" style="border-radius:0px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"0"}},"border":{"radius":"740px"}}} -->
 <div class="wp-block-columns" style="border-radius:740px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":301,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img06 ) . '" alt="" class="wp-image-301" style="aspect-ratio:1;object-fit:cover"/></figure>
+<div class="wp-block-column"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="' . esc_url( $church_fse_img06 ) . '" alt="" style="aspect-ratio:1;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
