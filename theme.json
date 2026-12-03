@@ -415,7 +415,7 @@
     },
     "typography": {
       "fontSize": "var(--neve-font-size-body, var(--wp--preset--font-size--normal))",
-      "fontFamily": "var(--neve-font-family-heading, var( --wp--preset--font-family--hanken-grotesk, '\"Hanken Grotesk\", sans-serif'))",
+      "fontFamily": "var(--neve-font-family-body, var( --wp--preset--font-family--hanken-grotesk, '\"Hanken Grotesk\", sans-serif'))",
       "fontWeight": "var(--neve-font-weight-body, 400)",
       "lineHeight": "var(--neve-font-line-height-body, 1.7)"
     },

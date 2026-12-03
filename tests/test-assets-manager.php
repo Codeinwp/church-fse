@@ -13,6 +13,89 @@ use ChurchFSE\Neve_Mods;
  */
 class Test_Assets_Manager extends WP_UnitTestCase {
 	/**
+	 * Saved Neve font combinations and their inherited CSS.
+	 *
+	 * @return array<string, array{array<string, string>, string}>
+	 */
+	public function inherited_font_settings() {
+		return array(
+			'distinct fonts'      => array(
+				array(
+					'neve_body_font_family'     => 'Inter',
+					'neve_headings_font_family' => 'Outfit',
+				),
+				':root{--neve-font-family-body:Inter;--neve-font-family-heading:Outfit;}',
+			),
+			'body only'           => array( array( 'neve_body_font_family' => 'Inter' ), ':root{--neve-font-family-body:Inter;--neve-font-family-heading:Inter;}' ),
+			'default heading'     => array(
+				array(
+					'neve_body_font_family'     => 'Inter',
+					'neve_headings_font_family' => 'default',
+				),
+				':root{--neve-font-family-body:Inter;--neve-font-family-heading:Inter;}',
+			),
+			'unsupported heading' => array(
+				array(
+					'neve_body_font_family'     => 'Inter',
+					'neve_headings_font_family' => 'Roboto',
+				),
+				':root{--neve-font-family-body:Inter;--neve-font-family-heading:Inter;}',
+			),
+			'heading only'        => array( array( 'neve_headings_font_family' => 'Outfit' ), ':root{--neve-font-family-heading:Outfit;}' ),
+			'unsupported body'    => array(
+				array(
+					'neve_body_font_family'     => 'Roboto',
+					'neve_headings_font_family' => 'Outfit',
+				),
+				':root{--neve-font-family-heading:Outfit;}',
+			),
+			'unsupported fonts'   => array(
+				array(
+					'neve_body_font_family'     => 'Roboto',
+					'neve_headings_font_family' => 'Roboto',
+				),
+				'',
+			),
+			'default fonts'       => array(
+				array(
+					'neve_body_font_family'     => 'default',
+					'neve_headings_font_family' => 'default',
+				),
+				'',
+			),
+			'no saved settings'   => array( array(), '' ),
+		);
+	}
+
+	/**
+	 * Keep explicit font choices separate while preserving the body fallback.
+	 *
+	 * @dataProvider inherited_font_settings
+	 * @param array<string, string> $mods Saved Neve settings.
+	 * @param string                $expected Expected inherited CSS.
+	 * @return void
+	 */
+	public function test_inherited_font_families( $mods, $expected ) {
+		update_option( 'theme_mods_neve', $mods );
+		Neve_Mods::$instance = null;
+
+		$this->assertSame( $expected, Assets_Manager::get_inherited_style_values() );
+	}
+
+	/**
+	 * Body and heading styles consume their corresponding inherited variables.
+	 *
+	 * @return void
+	 */
+	public function test_theme_styles_use_separate_font_variables() {
+		WP_Theme_JSON_Resolver::clean_cached_data();
+		$theme = WP_Theme_JSON_Resolver::get_theme_data()->get_raw_data();
+
+		$this->assertStringStartsWith( 'var(--neve-font-family-body,', $theme['styles']['typography']['fontFamily'] );
+		$this->assertStringStartsWith( 'var(--neve-font-family-heading,', $theme['styles']['elements']['heading']['typography']['fontFamily'] );
+	}
+
+	/**
 	 * Restore the inherited-mod cache after each test.
 	 *
 	 * @return void
