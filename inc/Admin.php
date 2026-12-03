@@ -79,7 +79,7 @@ class Admin {
 			Assets_Manager::ASSETS_SLUGS['welcome-notice'],
 			'welcome-notice',
 			true,
-			array(),
+			array( 'updates', 'jquery' ),
 			array(
 				'nonce'         => wp_create_nonce( 'church-fse-dismiss-welcome-notice' ),
 				'wpfpRefNonce'  => wp_create_nonce( 'church-fse-set-wpfp-ref' ),
