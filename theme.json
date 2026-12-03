@@ -308,16 +308,16 @@
               "fontStyle": "normal",
               "fontWeight": "300 900",
               "src": [
-                "file:./assets/fonts/open-sans/OpenSans-VariableFont_wght.ttf"
+                "file:./assets/fonts/open-sans/OpenSans-VariableFont_wdth,wght.ttf"
               ]
             },
             {
-              "fontFamily": "Montserrat",
+              "fontFamily": "Open Sans",
               "fontStretch": "normal",
               "fontStyle": "italic",
               "fontWeight": "300 900",
               "src": [
-                "file:./assets/fonts/open-sans/OpenSans-Italic-VariableFont_wght.ttf"
+                "file:./assets/fonts/open-sans/OpenSans-Italic-VariableFont_wdth,wght.ttf"
               ]
             }
           ],

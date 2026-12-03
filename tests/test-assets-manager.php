@@ -96,6 +96,30 @@ class Test_Assets_Manager extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Every inherited font has matching faces backed by bundled font files.
+	 *
+	 * @return void
+	 */
+	public function test_inherited_fonts_have_bundled_font_faces() {
+		WP_Theme_JSON_Resolver::clean_cached_data();
+		$theme = WP_Theme_JSON_Resolver::get_theme_data()->get_raw_data();
+		$fonts = array_column( $theme['settings']['typography']['fontFamilies']['theme'], null, 'name' );
+
+		foreach ( Assets_Manager::AVAILABLE_THEME_FONTS as $family ) {
+			$this->assertArrayHasKey( $family, $fonts );
+			$this->assertNotEmpty( $fonts[ $family ]['fontFace'], $family );
+			foreach ( $fonts[ $family ]['fontFace'] as $face ) {
+				$this->assertSame( $family, $face['fontFamily'] );
+				$this->assertNotEmpty( $face['src'], $family );
+				foreach ( $face['src'] as $source ) {
+					$this->assertStringStartsWith( 'file:./', $source );
+					$this->assertFileExists( dirname( __DIR__ ) . '/' . substr( $source, strlen( 'file:./' ) ), $source );
+				}
+			}
+		}
+	}
+
+	/**
 	 * Restore the inherited-mod cache after each test.
 	 *
 	 * @return void
