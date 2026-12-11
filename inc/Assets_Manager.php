@@ -175,8 +175,10 @@ class Assets_Manager {
 		$css                = '';
 
 		if ( 'default' !== $neve_body_font && in_array( $neve_body_font, self::AVAILABLE_THEME_FONTS, true ) ) {
-			$css               .= '--neve-font-family-body:' . $neve_body_font . ';';
-			$neve_headings_font = $neve_body_font; // If the body font is set, the headings font should be the same until we check if the headings font is set.
+			$css .= '--neve-font-family-body:' . $neve_body_font . ';';
+			if ( ! in_array( $neve_headings_font, self::AVAILABLE_THEME_FONTS, true ) ) {
+				$neve_headings_font = $neve_body_font;
+			}
 		}
 
 		if ( 'default' !== $neve_headings_font && in_array( $neve_headings_font, self::AVAILABLE_THEME_FONTS, true ) ) {
