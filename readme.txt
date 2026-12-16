@@ -16,6 +16,17 @@ Church FSE is distributed under the terms of the GNU GPLv2 or later
 
 == Changelog ==
 
+##### [Version 1.0.8](https://github.com/Codeinwp/church-fse/compare/v1.0.7...v1.0.8) (2026-12-16)
+
+- Fixed the welcome notice Install button failing on some screens.
+- Fixed headings using the body font after switching from Neve.
+- Fixed the default footer contact email address.
+- Fixed block patterns showing missing-media errors in the editor.
+- Updated dependencies
+
+
+
+
 ##### [Version 1.0.7](https://github.com/Codeinwp/church-fse/compare/v1.0.6...v1.0.7) (2026-12-02)
 
 - Fixed translation warning shown up on pages
